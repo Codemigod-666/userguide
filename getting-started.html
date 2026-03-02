@@ -1,0 +1,327 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Getting Started — Design Validation Platform User Guide</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">DVP</div>
+      <div>
+        <div class="sidebar-title">Design Validation</div>
+        <div class="sidebar-subtitle">User Guide</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Overview</div>
+        <a href="index.html"><span class="nav-icon">🏠</span> Home</a>
+        <a href="getting-started.html" class="active"><span class="nav-icon">🚀</span> Getting Started</a>
+        <div class="sidebar-subnav">
+          <a href="#before-you-begin">Before You Begin</a>
+          <a href="#signing-in">Signing In</a>
+          <a href="#selecting-project">Selecting Project</a>
+          <a href="#navigating-platform">Navigation</a>
+          <a href="#session-logout">Session &amp; Logout</a>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Features</div>
+        <a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+        <a href="documents.html"><span class="nav-icon">📁</span> Document Library</a>
+        <a href="document-workflow.html"><span class="nav-icon">🔄</span> Document Workflow</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Admin Features</div>
+        <a href="rule-approval.html"><span class="nav-icon">✅</span> Rule Approval Queue <span class="nav-badge nav-badge-admin">Admin</span></a>
+        <a href="user-management.html"><span class="nav-icon">👥</span> User &amp; Roles <span class="nav-badge nav-badge-admin">Admin</span></a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main">
+
+    <div class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Getting Started</span>
+      </div>
+      <h1 class="page-title">Getting Started</h1>
+      <p class="page-subtitle">
+        Learn how to sign in, select your project, and navigate the Design Validation Platform for the first time.
+      </p>
+    </div>
+
+    <div class="content">
+
+      <!-- Prerequisites -->
+      <div class="section" id="before-you-begin">
+        <h2 class="section-title">Before You Begin</h2>
+        <p class="section-desc">Make sure you have the following before accessing the platform.</p>
+
+        <div class="callout callout-info">
+          <div class="callout-label">📋 Prerequisites</div>
+          <ul class="content-list" style="margin-top:6px;">
+            <li>A valid <strong>Microsoft organizational account</strong> (your work or school email)</li>
+            <li>You have been <strong>added to a project</strong> by a Business Admin (they assign your role)</li>
+            <li>A modern web browser (Chrome, Edge, or Firefox recommended)</li>
+          </ul>
+        </div>
+
+        <p style="font-size:14px; color:var(--text-muted); margin-top:12px;">
+          If you have not been added to a project yet, contact your Business Admin and ask them to add you
+          via the <a href="user-management.html">User &amp; Roles Management</a> page.
+        </p>
+      </div>
+
+      <!-- Step-by-Step Login -->
+      <div class="section" id="signing-in">
+        <h2 class="section-title">Signing In</h2>
+        <p class="section-desc">
+          The platform uses Microsoft OAuth for authentication. No separate password is required —
+          you sign in with your existing Microsoft account.
+        </p>
+
+        <ul class="steps">
+          <li class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-title">Navigate to the Platform</div>
+              <div class="step-desc">
+                Open your web browser and go to the platform URL provided by your administrator.
+                You will be redirected to the login page.
+              </div>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-title">Click "Sign In"</div>
+              <div class="step-desc">
+                On the login screen, you will see the platform logo and a prominent
+                <strong>"Sign In"</strong> button. Click it to begin authentication.
+                <div style="margin-top:12px;">
+                  <span class="btn-example btn-primary-ex" style="pointer-events:none;">
+                    <span>⊞</span> Sign In
+                  </span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="step-title">Complete Microsoft Authentication</div>
+              <div class="step-desc">
+                You will be redirected to the Microsoft login page. Enter your organizational email address
+                and password, and complete any multi-factor authentication (MFA) steps if required by your
+                organization. This is handled entirely by Microsoft — the platform never sees your password.
+              </div>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <div class="step-title">Automatic Return to Platform</div>
+              <div class="step-desc">
+                After successful authentication, Microsoft redirects you back to the platform.
+                The platform exchanges your authentication token and establishes a secure session.
+                This happens automatically — you will be taken directly to the Project &amp; Role Selection screen.
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Project & Role Selection -->
+      <div class="section" id="selecting-project">
+        <h2 class="section-title">Selecting Your Project</h2>
+        <p class="section-desc">
+          After signing in, you will land on the <strong>Project &amp; Role Selection</strong> page.
+          Every action in the platform is scoped to a specific project.
+        </p>
+
+        <ul class="steps">
+          <li class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-title">View Available Projects</div>
+              <div class="step-desc">
+                The page displays cards for each project you have been assigned to.
+                Each card shows the project name and description. If you do not see any projects,
+                contact your Business Admin to be added to one.
+              </div>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-title">Click a Project Card</div>
+              <div class="step-desc">
+                Click on the project card you want to work in. The platform will automatically
+                load your assigned role for that project. You do not need to manually select a role —
+                it is determined by what the Business Admin assigned to you.
+              </div>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="step-title">Arrive at Your Dashboard</div>
+              <div class="step-desc">
+                You will be taken directly to your role-appropriate dashboard.
+                Business Users see the <strong>Business User Dashboard</strong>;
+                Business Admins see the <strong>Business Admin Dashboard</strong>.
+                The selected project name is shown throughout the platform.
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="callout callout-warning">
+          <div class="callout-label">⚠️ Note</div>
+          If you are a member of multiple projects, you will need to return to the Project Selection page
+          to switch between them. You can do this at any time by clicking the project name/breadcrumb in the top navigation.
+        </div>
+      </div>
+
+      <!-- Navigating the Platform -->
+      <div class="section" id="navigating-platform">
+        <h2 class="section-title">Navigating the Platform</h2>
+        <p class="section-desc">
+          Once inside the platform, there are several navigation elements to help you move around.
+        </p>
+
+        <div class="subsection">
+          <div class="subsection-title">The Sidebar</div>
+          <p style="font-size:14px; color:var(--text-muted); line-height:1.6; margin-bottom:14px;">
+            The left sidebar is your primary navigation. It shows links to all features available to your role.
+            The sidebar can be collapsed to give more screen space to the main content area.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Sidebar Item</th>
+                  <th>Business User</th>
+                  <th>Business Admin</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>📊 Dashboard</td>
+                  <td><span class="badge badge-active">✓</span></td>
+                  <td><span class="badge badge-active">✓</span></td>
+                  <td>Project statistics and quick actions</td>
+                </tr>
+                <tr>
+                  <td>📁 Documents</td>
+                  <td><span class="badge badge-active">✓</span></td>
+                  <td><span class="badge badge-active">✓</span></td>
+                  <td>The Document Library for viewing and uploading files</td>
+                </tr>
+                <tr>
+                  <td>✅ Rule Approval</td>
+                  <td><span class="badge badge-rejected">✗</span></td>
+                  <td><span class="badge badge-active">✓</span></td>
+                  <td>Approve or reject extracted business rules</td>
+                </tr>
+                <tr>
+                  <td>👥 User &amp; Roles</td>
+                  <td><span class="badge badge-rejected">✗</span></td>
+                  <td><span class="badge badge-active">✓</span></td>
+                  <td>Manage project members and their roles</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">Breadcrumbs &amp; Page Title</div>
+          <p style="font-size:14px; color:var(--text-muted); line-height:1.6;">
+            The top of every page shows a <strong>breadcrumb trail</strong> indicating your current location
+            within the application (e.g., <code>Dashboard › Rule Approval</code>). The current page name
+            is also displayed prominently in the top navigation bar.
+          </p>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">Project Context</div>
+          <p style="font-size:14px; color:var(--text-muted); line-height:1.6;">
+            The name of your currently selected project is always visible in the top navigation area.
+            This ensures you always know which project you are working within. All data you see
+            (documents, rules, users) belongs to this project.
+          </p>
+        </div>
+      </div>
+
+      <!-- Session Management -->
+      <div class="section" id="session-logout">
+        <h2 class="section-title">Session &amp; Logging Out</h2>
+
+        <div class="two-col">
+          <div>
+            <div class="subsection-title">Session Duration</div>
+            <p style="font-size:14px; color:var(--text-muted); line-height:1.6;">
+              Your session is managed through secure access tokens. The platform automatically refreshes
+              your session token before it expires (approximately 5 minutes before expiry) while you are
+              actively using the application. Your session persists for the duration of your browser tab.
+            </p>
+          </div>
+          <div>
+            <div class="subsection-title">Logging Out</div>
+            <p style="font-size:14px; color:var(--text-muted); line-height:1.6;">
+              To log out, use the logout option available in the top navigation or user menu.
+              Logging out will invalidate your session tokens and clear your local session data.
+              You will need to sign in with Microsoft again on your next visit.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout callout-tip">
+          <div class="callout-label">💡 Tip</div>
+          If you close the browser tab without logging out, your session data remains in the browser
+          session storage. For security, always use the Logout option when you are done, especially
+          on shared computers.
+        </div>
+      </div>
+
+    </div><!-- /content -->
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <a href="index.html">← Home</a>
+      <div class="footer-nav">
+        <a href="dashboard.html">Next: Dashboard →</a>
+      </div>
+    </footer>
+
+  </main>
+</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

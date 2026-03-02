@@ -1,0 +1,504 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User &amp; Roles Management — Design Validation Platform User Guide</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">DVP</div>
+      <div>
+        <div class="sidebar-title">Design Validation</div>
+        <div class="sidebar-subtitle">User Guide</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Overview</div>
+        <a href="index.html"><span class="nav-icon">🏠</span> Home</a>
+        <a href="getting-started.html"><span class="nav-icon">🚀</span> Getting Started</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Features</div>
+        <a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+        <a href="documents.html"><span class="nav-icon">📁</span> Document Library</a>
+        <a href="document-workflow.html"><span class="nav-icon">🔄</span> Document Workflow</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Admin Features</div>
+        <a href="rule-approval.html"><span class="nav-icon">✅</span> Rule Approval Queue <span class="nav-badge nav-badge-admin">Admin</span></a>
+        <a href="user-management.html" class="active"><span class="nav-icon">👥</span> User &amp; Roles <span class="nav-badge nav-badge-admin">Admin</span></a>
+        <div class="sidebar-subnav">
+          <a href="#user-management-overview">Overview</a>
+          <a href="#accessing-user-management">Accessing</a>
+          <a href="#project-information-banner">Project Banner</a>
+          <a href="#user-table">User Table</a>
+          <a href="#understanding-roles">Roles</a>
+          <a href="#adding-user">Adding User</a>
+          <a href="#removing-user">Removing User</a>
+          <a href="#user-search-filter-sort">Search/Filter/Sort</a>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main">
+
+    <div class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">User &amp; Roles Management</span>
+      </div>
+      <h1 class="page-title">User &amp; Roles Management</h1>
+      <p class="page-subtitle">
+        Manage who has access to your project. Add new users, assign them a role, and remove users
+        who no longer need access.
+      </p>
+    </div>
+
+    <div class="content">
+
+      <!-- Access banner -->
+      <div class="access-banner" style="margin-bottom:32px;">
+        <span class="access-banner-icon">🛡️</span>
+        <span>This feature is available to <strong>Business Admins only</strong>. Business Users cannot access User &amp; Roles Management.</span>
+      </div>
+
+      <!-- Overview -->
+      <div class="section" id="user-management-overview">
+        <h2 class="section-title">Overview</h2>
+        <p class="section-desc">
+          The <strong>User &amp; Roles Management</strong> page gives Business Admins full control over
+          project membership. Every person who needs to work in the platform must be added to the project
+          with an assigned role. Users without a project assignment cannot access any project data.
+        </p>
+
+        <div class="callout callout-info">
+          <div class="callout-label">ℹ️ Project Scoped</div>
+          User management is <strong>per-project</strong>. If your organization has multiple projects,
+          you need to manage users separately for each one. Users added to Project A will not automatically
+          have access to Project B.
+        </div>
+      </div>
+
+      <!-- Accessing the Page -->
+      <div class="section" id="accessing-user-management">
+        <h2 class="section-title">Accessing User &amp; Roles Management</h2>
+        <p class="section-desc">
+          Click <strong>User &amp; Roles</strong> in the left sidebar. The page is titled
+          <em>"User &amp; Roles Management"</em>.
+        </p>
+      </div>
+
+      <!-- Project Info Banner -->
+      <div class="section" id="project-information-banner">
+        <h2 class="section-title">Project Information Banner</h2>
+        <p class="section-desc">
+          At the top of the page, an information banner displays key details about the current project.
+        </p>
+
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:20px; margin:16px 0;">
+          <div style="display:flex; align-items:flex-start; gap:14px;">
+            <div style="font-size:28px;">📁</div>
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:16px; color:var(--navy); margin-bottom:4px;">Project Name</div>
+              <div style="font-size:13.5px; color:var(--text-muted); margin-bottom:12px;">Project description text appears here.</div>
+              <div style="display:flex; gap:24px; font-size:13px; color:var(--text-muted);">
+                <div><strong style="color:var(--text);">👥</strong> Total Users: <strong style="color:var(--navy);">12</strong></div>
+                <div><strong style="color:var(--text);">📅</strong> Created: <strong style="color:var(--navy);">Jan 10, 2025</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="field-table">
+            <thead>
+              <tr><th>Banner Field</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Project Name</strong></td>
+                <td>The name of the currently selected project.</td>
+              </tr>
+              <tr>
+                <td><strong>Description</strong></td>
+                <td>A brief description of the project's purpose.</td>
+              </tr>
+              <tr>
+                <td><strong>Total Users</strong></td>
+                <td>The total number of users currently assigned to this project (all roles).</td>
+              </tr>
+              <tr>
+                <td><strong>Created Date</strong></td>
+                <td>The date the project was created in the platform.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- The User Table -->
+      <div class="section" id="user-table">
+        <h2 class="section-title">The User Table</h2>
+        <p class="section-desc">
+          Below the project banner, all assigned users are displayed in a sortable, filterable table.
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name ↕</th>
+                <th>Email ↕</th>
+                <th>Role ↕</th>
+                <th>Status ↕</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td style="font-weight:500;">Jane Smith</td>
+                <td style="color:var(--text-muted); font-size:13px;">jane.smith@company.com</td>
+                <td><span class="badge badge-admin-role">Business Admin</span></td>
+                <td><span class="badge badge-active">Active</span></td>
+                <td>
+                  <span class="btn-example btn-danger-ex" style="padding:4px 8px; font-size:12px;">🗑 Remove</span>
+                </td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td style="font-weight:500;">John Doe</td>
+                <td style="color:var(--text-muted); font-size:13px;">john.doe@company.com</td>
+                <td><span class="badge badge-user-role">Business User</span></td>
+                <td><span class="badge badge-active">Active</span></td>
+                <td>
+                  <span class="btn-example btn-danger-ex" style="padding:4px 8px; font-size:12px;">🗑 Remove</span>
+                </td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td style="font-weight:500;">Alex Johnson</td>
+                <td style="color:var(--text-muted); font-size:13px;">alex.j@company.com</td>
+                <td><span class="badge badge-user-role">Business User</span></td>
+                <td><span class="badge badge-inactive">Inactive</span></td>
+                <td>
+                  <span class="btn-example btn-danger-ex" style="padding:4px 8px; font-size:12px; opacity:0.4; cursor:not-allowed;">🗑 Remove</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">Column Descriptions</div>
+          <div class="table-wrap">
+            <table class="field-table">
+              <thead>
+                <tr>
+                  <th>Column</th>
+                  <th>Sortable</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Sr. No</strong></td>
+                  <td>—</td>
+                  <td>Row number within the current page view.</td>
+                </tr>
+                <tr>
+                  <td><strong>Name</strong></td>
+                  <td>Yes ↕</td>
+                  <td>The user's display name as registered in the Microsoft identity system.</td>
+                </tr>
+                <tr>
+                  <td><strong>Email</strong></td>
+                  <td>Yes ↕</td>
+                  <td>The user's organizational email address.</td>
+                </tr>
+                <tr>
+                  <td><strong>Role</strong></td>
+                  <td>Yes ↕</td>
+                  <td>The role assigned to this user for this project. Either <span class="badge badge-admin-role">Business Admin</span> or <span class="badge badge-user-role">Business User</span>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Status</strong></td>
+                  <td>Yes ↕</td>
+                  <td>Whether the user's access is currently <span class="badge badge-active">Active</span> or <span class="badge badge-inactive">Inactive</span>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Actions</strong></td>
+                  <td>—</td>
+                  <td>A Remove button to revoke the user's access. Disabled for Inactive users.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roles Reference -->
+      <div class="section" id="understanding-roles">
+        <h2 class="section-title">Understanding Roles</h2>
+        <p class="section-desc">
+          When adding a user, you must assign them one of the two available roles.
+          Choose based on what the user needs to accomplish in the project.
+        </p>
+
+        <div class="two-col">
+          <div style="border:1px solid var(--border); border-radius:10px; padding:20px; background:var(--surface);">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+              <div style="width:38px; height:38px; background:var(--role-admin-bg); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px;">🛡️</div>
+              <div>
+                <div style="font-weight:700; color:var(--midnight);">Business Admin</div>
+                <span class="badge badge-admin-role">BusinessAdmin</span>
+              </div>
+            </div>
+            <ul class="content-list">
+              <li>Access to the project-wide Admin Dashboard with analytics</li>
+              <li>Full access to the Rule Approval Queue (approve/reject rules)</li>
+              <li>Full access to User &amp; Roles Management</li>
+              <li>Read-only access to the Document Library</li>
+              <li>Can view the Document Workflow</li>
+            </ul>
+            <div class="callout callout-warning" style="margin-top:14px; font-size:13px;">
+              <div class="callout-label">⚠️ Use Sparingly</div>
+              Assign the Business Admin role only to trusted team members who are responsible
+              for approvals and user governance.
+            </div>
+          </div>
+
+          <div style="border:1px solid var(--border); border-radius:10px; padding:20px; background:var(--surface);">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+              <div style="width:38px; height:38px; background:var(--role-user-bg); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px;">👤</div>
+              <div>
+                <div style="font-weight:700; color:var(--midnight);">Business User</div>
+                <span class="badge badge-user-role">BusinessUser</span>
+              </div>
+            </div>
+            <ul class="content-list">
+              <li>Access to the Business User Dashboard</li>
+              <li>Upload knowledge source documents</li>
+              <li>Full access to the Document Library (view, upload, download)</li>
+              <li>Full access to the Document Workflow (view, edit recipes)</li>
+              <li>No access to Rule Approval or User Management</li>
+            </ul>
+            <div class="callout callout-tip" style="margin-top:14px; font-size:13px;">
+              <div class="callout-label">💡 Default Role</div>
+              Assign Business User to most team members. This is the default role
+              when adding new users.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Adding a User -->
+      <div class="section" id="adding-user">
+        <h2 class="section-title">Adding a User</h2>
+        <p class="section-desc">
+          To give a person access to the project, add them using their organizational email address.
+          They must already have a Microsoft account in your organization.
+        </p>
+
+        <ul class="steps">
+          <li class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-title">Click "Add User"</div>
+              <div class="step-desc">
+                In the top-right corner of the page, click the <strong>"Add User"</strong> button
+                (dark blue). A dialog will open.
+                <div style="margin-top:10px;">
+                  <span class="btn-example btn-primary-ex" style="pointer-events:none;">+ Add User</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-title">Enter the User's Email Address</div>
+              <div class="step-desc">
+                In the <strong>Email</strong> field, type the user's full organizational email address
+                (e.g., <code>firstname.lastname@yourcompany.com</code>). The field validates the email
+                format before allowing you to submit. <strong>The email must match a valid Microsoft
+                organizational account.</strong>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="step-title">Select a Role</div>
+              <div class="step-desc">
+                Use the <strong>Role</strong> dropdown to assign a role. Options:
+                <ul class="content-list" style="margin-top:6px;">
+                  <li><span class="badge badge-admin-role">Business Admin</span> — for project administrators and approvers</li>
+                  <li><span class="badge badge-user-role">Business User</span> — for document uploaders and reviewers (default)</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <div class="step-title">Click "Add User" to Confirm</div>
+              <div class="step-desc">
+                Click the <strong>Add User</strong> button in the dialog. A spinner will indicate
+                the request is being processed. Once complete, the user appears in the table with
+                an <span class="badge badge-active">Active</span> status.
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="callout callout-tip">
+          <div class="callout-label">💡 New User Onboarding</div>
+          After you add a user, notify them that they have been added to the project.
+          They can then sign in to the platform and select the project from the
+          <a href="getting-started.html">Project &amp; Role Selection</a> screen.
+        </div>
+      </div>
+
+      <!-- Removing a User -->
+      <div class="section" id="removing-user">
+        <h2 class="section-title">Removing a User</h2>
+        <p class="section-desc">
+          Removing a user revokes their project access. They will no longer see the project
+          on the Project Selection screen.
+        </p>
+
+        <ul class="steps">
+          <li class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-title">Find the User in the Table</div>
+              <div class="step-desc">
+                Use the search box or role filter to locate the user. The table must show
+                their row before you can remove them.
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-title">Click the Remove Button (🗑️)</div>
+              <div class="step-desc">
+                In the <strong>Actions</strong> column, click the <strong>trash / Remove button</strong>.
+                Note: the button is <strong>disabled (greyed out)</strong> for users with
+                <span class="badge badge-inactive">Inactive</span> status.
+                <div style="margin-top:10px;">
+                  <span class="btn-example btn-danger-ex" style="pointer-events:none;">🗑 Remove</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="step-title">Confirm the Deletion</div>
+              <div class="step-desc">
+                A <strong>confirmation dialog</strong> appears with the heading
+                <em>"Confirm Delete User"</em>. It shows the user's email address and warns you
+                that their access will be revoked. Click <strong>"Delete User"</strong> to proceed
+                or <strong>"Cancel"</strong> to abort.
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <div class="step-title">Access Is Revoked</div>
+              <div class="step-desc">
+                The user's access is revoked immediately. They will see an error or empty project list
+                the next time they visit the Project Selection screen.
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="callout callout-warning">
+          <div class="callout-label">⚠️ This Action Cannot Be Undone</div>
+          Removing a user revokes their access. If you remove someone by mistake,
+          you will need to re-add them using the <strong>Add User</strong> flow.
+          No data they have uploaded or contributed is deleted — only their access is revoked.
+        </div>
+      </div>
+
+      <!-- Search and Filter -->
+      <div class="section" id="user-search-filter-sort">
+        <h2 class="section-title">Searching, Filtering &amp; Sorting</h2>
+
+        <div class="two-col">
+          <div>
+            <div class="subsection-title">Search by Name or Email</div>
+            <p style="font-size:14px; color:var(--text-muted); line-height:1.6;">
+              Type in the search box to filter users by their <strong>display name</strong> or
+              <strong>email address</strong>. The search is case-insensitive and updates results in real time.
+            </p>
+          </div>
+          <div>
+            <div class="subsection-title">Filter by Role</div>
+            <p style="font-size:14px; color:var(--text-muted); line-height:1.6;">
+              Use the <strong>Role dropdown</strong> to show only users with a specific role.
+              Options: <em>All Roles</em>, <em>Business Admin</em>, <em>Business User</em>.
+              Useful for auditing how many admins are assigned to the project.
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="subsection-title">Sorting Columns</div>
+          <p style="font-size:14px; color:var(--text-muted); line-height:1.6;">
+            Click any column header marked with <strong>↕</strong> to sort by that column.
+            Sortable columns: <strong>Name</strong>, <strong>Email</strong>, <strong>Role</strong>,
+            and <strong>Status</strong>. Click the same header again to reverse the sort order.
+          </p>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="subsection-title">Pagination</div>
+          <p style="font-size:14px; color:var(--text-muted); line-height:1.6;">
+            Use the <strong>rows per page</strong> selector (5, 10, 20, 50) and
+            <strong>Previous / Next</strong> buttons to navigate through a large user list.
+          </p>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <a href="rule-approval.html">← Rule Approval Queue</a>
+      <div class="footer-nav">
+        <a href="index.html">↑ Back to Home</a>
+      </div>
+    </footer>
+
+  </main>
+</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

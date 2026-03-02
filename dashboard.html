@@ -1,0 +1,345 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Design Validation Platform User Guide</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">DVP</div>
+      <div>
+        <div class="sidebar-title">Design Validation</div>
+        <div class="sidebar-subtitle">User Guide</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Overview</div>
+        <a href="index.html"><span class="nav-icon">🏠</span> Home</a>
+        <a href="getting-started.html"><span class="nav-icon">🚀</span> Getting Started</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Features</div>
+        <a href="dashboard.html" class="active"><span class="nav-icon">📊</span> Dashboard</a>
+        <div class="sidebar-subnav">
+          <a href="#dashboard-overview">Overview</a>
+          <a href="#business-user-dashboard">Business User</a>
+          <a href="#business-admin-dashboard">Business Admin</a>
+          <a href="#dashboard-tips">Tips &amp; Notes</a>
+        </div>
+        <a href="documents.html"><span class="nav-icon">📁</span> Document Library</a>
+        <a href="document-workflow.html"><span class="nav-icon">🔄</span> Document Workflow</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Admin Features</div>
+        <a href="rule-approval.html"><span class="nav-icon">✅</span> Rule Approval Queue <span class="nav-badge nav-badge-admin">Admin</span></a>
+        <a href="user-management.html"><span class="nav-icon">👥</span> User &amp; Roles <span class="nav-badge nav-badge-admin">Admin</span></a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main">
+
+    <div class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Dashboard</span>
+      </div>
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-subtitle">
+        The Dashboard is your home screen after selecting a project. It provides a real-time snapshot of
+        your project's activity. The content you see depends on your role.
+      </p>
+    </div>
+
+    <div class="content">
+
+      <!-- Overview -->
+      <div class="section" id="dashboard-overview">
+        <h2 class="section-title">Overview</h2>
+        <p class="section-desc">
+          The platform shows a different dashboard depending on your role. Both dashboards pull live data from
+          the project and refresh automatically. You can return to the dashboard at any time by clicking
+          <strong>Dashboard</strong> in the sidebar.
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Dashboard Focus</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-user-role">Business User</span></td>
+                <td>Personal upload activity, rule counts, and quick access to upload documents</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-admin-role">Business Admin</span></td>
+                <td>Project-wide metrics, approval pipeline health, user counts, and analytics charts</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Business User Dashboard -->
+      <div class="section" id="business-user-dashboard">
+        <h2 class="section-title">Business User Dashboard</h2>
+        <p class="section-desc">
+          When you log in as a <strong>Business User</strong>, your dashboard is titled
+          <em>"Business User Dashboard"</em> with the tagline
+          <em>"Upload documents, edit rules, and manage recipes."</em>
+        </p>
+
+        <div class="subsection">
+          <div class="subsection-title">Stat Cards</div>
+          <p style="font-size:14px; color:var(--text-muted); line-height:1.6; margin-bottom:14px;">
+            Four metric cards display live data for your project. Each card shows a numeric value that
+            updates automatically.
+          </p>
+
+          <div class="card-grid">
+            <div class="stat-card">
+              <div class="stat-card-icon">📄</div>
+              <div class="stat-card-label">Documents Uploaded</div>
+              <div class="stat-card-value">—</div>
+              <div class="stat-card-desc">
+                Total number of active/enabled documents uploaded to the project.
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon">📏</div>
+              <div class="stat-card-label">Total Rules</div>
+              <div class="stat-card-value">—</div>
+              <div class="stat-card-desc">
+                Total business rules extracted across all processed documents in this project.
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon">⏳</div>
+              <div class="stat-card-label">Pending Approval</div>
+              <div class="stat-card-value">—</div>
+              <div class="stat-card-desc">
+                Rules that have been extracted but are still awaiting review by a Business Admin.
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon">✅</div>
+              <div class="stat-card-label">Approved Rules</div>
+              <div class="stat-card-value">—</div>
+              <div class="stat-card-desc">
+                Rules that have been reviewed and approved by a Business Admin.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">Quick Action Cards</div>
+          <p style="font-size:14px; color:var(--text-muted); line-height:1.6; margin-bottom:14px;">
+            Below the stat cards, two action shortcuts are displayed:
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Action</th>
+                  <th>Status</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Upload Documents</strong></td>
+                  <td><span class="badge badge-inactive">Not Available</span></td>
+                  <td>Clicking this card navigates you directly to the Document Library where you can upload a new file.</td>
+                </tr>
+                <tr>
+                  <td><strong>Extracted Data Tables</strong></td>
+                  <td><span class="badge badge-inactive">Not Available</span></td>
+                  <td>This card is disabled in production.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Business Admin Dashboard -->
+      <div class="section" id="business-admin-dashboard">
+        <h2 class="section-title">Business Admin Dashboard</h2>
+
+        <div class="access-banner">
+          <span class="access-banner-icon">🛡️</span>
+          <span>This dashboard is only visible to users with the <strong>Business Admin</strong> role.</span>
+        </div>
+
+        <p class="section-desc">
+          When you log in as a <strong>Business Admin</strong>, your dashboard is titled
+          <em>"Business Admin Dashboard"</em> with the tagline
+          <em>"Manage users, approve rules, and oversee deployments."</em>
+          It provides a project-wide view with advanced analytics.
+        </p>
+
+        <div class="subsection">
+          <div class="subsection-title">Stat Cards</div>
+          <p style="font-size:14px; color:var(--text-muted); line-height:1.6; margin-bottom:14px;">
+            Four metric cards show the overall health of the project's approval pipeline.
+          </p>
+
+          <div class="card-grid">
+            <div class="stat-card">
+              <div class="stat-card-icon">⏳</div>
+              <div class="stat-card-label">Pending Approvals</div>
+              <div class="stat-card-value">—</div>
+              <div class="stat-card-desc">
+                Number of rules currently awaiting your review in the Rule Approval Queue.
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon">👥</div>
+              <div class="stat-card-label">Active Users</div>
+              <div class="stat-card-value">—</div>
+              <div class="stat-card-desc">
+                Total number of users (all roles) currently assigned to this project.
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon">✅</div>
+              <div class="stat-card-label">Approved Rules</div>
+              <div class="stat-card-value">—</div>
+              <div class="stat-card-desc">
+                Total business rules that have been approved across all project documents.
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon">📁</div>
+              <div class="stat-card-label">Completed Documents</div>
+              <div class="stat-card-value">—</div>
+              <div class="stat-card-desc">
+                Documents that have been fully processed by the extraction pipeline.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">Overview Charts</div>
+          <p style="font-size:14px; color:var(--text-muted); line-height:1.6; margin-bottom:16px;">
+            Below the stat cards, an <strong>Overview</strong> section displays four analytics charts.
+            These give you a visual breakdown of the project's current state.
+          </p>
+
+          <div class="two-col">
+            <div style="border:1px solid var(--border); border-radius:10px; padding:20px; background:var(--surface);">
+              <div style="font-size:20px; margin-bottom:8px;">🍩</div>
+              <div style="font-weight:600; color:var(--navy); margin-bottom:6px;">Document Status</div>
+              <div style="font-size:13px; color:var(--text-muted); line-height:1.6;">
+                A <strong>donut chart</strong> showing the distribution of all documents by their
+                processing status. Segments represent:
+                <ul class="content-list" style="margin-top:6px;">
+                  <li><span style="color:var(--chart-slate);">■</span> <strong>Pending</strong> — Not yet started</li>
+                  <li><span style="color:var(--chart-midnight);">■</span> <strong>Running</strong> — Currently being processed</li>
+                  <li><span style="color:var(--chart-mint);">■</span> <strong>Completed</strong> — Successfully processed</li>
+                  <li><span style="color:var(--chart-red);">■</span> <strong>Failed</strong> — Extraction encountered an error</li>
+                </ul>
+              </div>
+            </div>
+
+            <div style="border:1px solid var(--border); border-radius:10px; padding:20px; background:var(--surface);">
+              <div style="font-size:20px; margin-bottom:8px;">📊</div>
+              <div style="font-weight:600; color:var(--navy); margin-bottom:6px;">Rules Status</div>
+              <div style="font-size:13px; color:var(--text-muted); line-height:1.6;">
+                A <strong>bar chart</strong> showing the count of business rules by their approval status.
+                Three bars represent:
+                <ul class="content-list" style="margin-top:6px;">
+                  <li><span style="color:var(--chart-mint);">■</span> <strong>Approved</strong> — Admin-approved rules</li>
+                  <li><span style="color:var(--chart-slate);">■</span> <strong>Rejected</strong> — Admin-rejected rules</li>
+                  <li><span style="color:var(--chart-midnight);">■</span> <strong>Pending</strong> — Awaiting review</li>
+                </ul>
+              </div>
+            </div>
+
+            <div style="border:1px solid var(--border); border-radius:10px; padding:20px; background:var(--surface);">
+              <div style="font-size:20px; margin-bottom:8px;">🍩</div>
+              <div style="font-weight:600; color:var(--navy); margin-bottom:6px;">Users by Role</div>
+              <div style="font-size:13px; color:var(--text-muted); line-height:1.6;">
+                A <strong>donut chart</strong> showing the proportion of project members by role.
+                Two segments:
+                <ul class="content-list" style="margin-top:6px;">
+                  <li><span style="color:var(--chart-mint);">■</span> <strong>Business Admin</strong> users</li>
+                  <li><span style="color:var(--chart-midnight);">■</span> <strong>Business User</strong> users</li>
+                </ul>
+              </div>
+            </div>
+
+            <div style="border:1px solid var(--border); border-radius:10px; padding:20px; background:var(--surface);">
+              <div style="font-size:20px; margin-bottom:8px;">📈</div>
+              <div style="font-weight:600; color:var(--navy); margin-bottom:6px;">Rules Status Comparison</div>
+              <div style="font-size:13px; color:var(--text-muted); line-height:1.6;">
+                A <strong>3-panel donut comparison</strong> showing rule counts across all three
+                stages of the approval lifecycle:
+                <ul class="content-list" style="margin-top:6px;">
+                  <li><strong>Business Status</strong> — Admin's initial approval decision</li>
+                  <li><strong>Validation Status</strong> — Secondary validation review</li>
+                  <li><strong>Deployment Status</strong> — Final deployment authorization</li>
+                </ul>
+                Each panel shows Approved / Rejected / Pending counts.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tips -->
+      <div class="section" id="dashboard-tips">
+        <h2 class="section-title">Tips &amp; Notes</h2>
+
+        <div class="callout callout-tip">
+          <div class="callout-label">💡 Live Data</div>
+          Dashboard values are fetched from the server and cached by the app for a short period.
+          Use page refresh to force the latest values immediately.
+        </div>
+
+        <div class="callout callout-info">
+          <div class="callout-label">ℹ️ Pending Approvals</div>
+          If you are a Business Admin and see a high <strong>Pending Approvals</strong> count, navigate
+          to the <a href="rule-approval.html">Rule Approval Queue</a> to review and process those rules.
+        </div>
+      </div>
+
+    </div><!-- /content -->
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <a href="getting-started.html">← Getting Started</a>
+      <div class="footer-nav">
+        <a href="documents.html">Next: Document Library →</a>
+      </div>
+    </footer>
+
+  </main>
+</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

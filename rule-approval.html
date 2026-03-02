@@ -1,0 +1,572 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rule Approval Queue — Design Validation Platform User Guide</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">DVP</div>
+      <div>
+        <div class="sidebar-title">Design Validation</div>
+        <div class="sidebar-subtitle">User Guide</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Overview</div>
+        <a href="index.html"><span class="nav-icon">🏠</span> Home</a>
+        <a href="getting-started.html"><span class="nav-icon">🚀</span> Getting Started</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Features</div>
+        <a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+        <a href="documents.html"><span class="nav-icon">📁</span> Document Library</a>
+        <a href="document-workflow.html"><span class="nav-icon">🔄</span> Document Workflow</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Admin Features</div>
+        <a href="rule-approval.html" class="active"><span class="nav-icon">✅</span> Rule Approval Queue <span class="nav-badge nav-badge-admin">Admin</span></a>
+        <div class="sidebar-subnav">
+          <a href="#rule-approval-overview">Overview</a>
+          <a href="#accessing-rule-approval">Accessing</a>
+          <a href="#rule-approval-table">Rule Table</a>
+          <a href="#rule-status-guide">Rule Status</a>
+          <a href="#approving-rule">Approving</a>
+          <a href="#rejecting-rule">Rejecting</a>
+          <a href="#viewing-rule-details">Rule Details</a>
+          <a href="#rule-search-filter">Searching &amp; Filtering</a>
+          <a href="#rule-sorting-pagination">Sorting &amp; Pagination</a>
+        </div>
+        <a href="user-management.html"><span class="nav-icon">👥</span> User &amp; Roles <span class="nav-badge nav-badge-admin">Admin</span></a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main">
+
+    <div class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Rule Approval Queue</span>
+      </div>
+      <h1 class="page-title">Rule Approval Queue</h1>
+      <p class="page-subtitle">
+        Review, approve, or reject AI-extracted business rules across all documents in your project.
+        This is the primary workflow for Business Admins.
+      </p>
+    </div>
+
+    <div class="content">
+
+      <!-- Access banner -->
+      <div class="access-banner" style="margin-bottom:32px;">
+        <span class="access-banner-icon">🛡️</span>
+        <span>This feature is available to <strong>Business Admins only</strong>. Business Users do not have access to the Rule Approval Queue.</span>
+      </div>
+
+      <!-- Overview -->
+      <div class="section" id="rule-approval-overview">
+        <h2 class="section-title">Overview</h2>
+        <p class="section-desc">
+          The Rule Approval Queue is where Business Admins manage the approval lifecycle for all business rules
+          in a project. When the AI pipeline extracts rules from an uploaded document, those rules enter the
+          queue with a <span class="badge badge-pending">Pending</span> status. You review each rule and
+          either approve it or reject it.
+        </p>
+
+        <div class="highlight-box">
+          <strong style="color:var(--navy);">The Approval Lifecycle</strong>
+          <p style="font-size:14px; color:var(--text-muted); margin-top:8px; line-height:1.7;">
+            Every rule begins as <span class="badge badge-pending">Pending</span> when first extracted.
+            After your review, it becomes either
+            <span class="badge badge-approved">Approved</span> (rule is accepted) or
+            <span class="badge badge-rejected">Rejected</span> (rule is discarded).
+            Only rules in the <strong>Pending</strong> state can have their status changed.
+          </p>
+        </div>
+      </div>
+
+      <!-- Accessing the Page -->
+      <div class="section" id="accessing-rule-approval">
+        <h2 class="section-title">Accessing the Rule Approval Queue</h2>
+        <p class="section-desc">
+          Click <strong>Rule Approval</strong> in the left sidebar. The page is titled
+          <em>"Rule Approval Queue"</em> and lists all rules extracted across all documents in the project.
+        </p>
+        <div class="callout callout-tip">
+          <div class="callout-label">💡 Quick Access from Dashboard</div>
+          The <strong>Pending Approvals</strong> stat card on the Business Admin Dashboard shows the current
+          count of rules awaiting your review. Keep this number low to maintain a healthy approval pipeline.
+        </div>
+      </div>
+
+      <!-- The Table -->
+      <div class="section" id="rule-approval-table">
+        <h2 class="section-title">The Rule Approval Table</h2>
+        <p class="section-desc">
+          All rules are displayed in a structured table. Pending rules show action buttons for approval or rejection.
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Title ↕</th>
+                <th>Source Document</th>
+                <th>Description</th>
+                <th>Submitted By</th>
+                <th>Date</th>
+                <th>Status ↕</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td style="font-weight:500;">Field Validation — Customer ID</td>
+                <td style="color:var(--text-muted); font-size:13px;">Policy_Manual_2024.pdf</td>
+                <td style="color:var(--text-muted); font-size:13px; max-width:200px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Customer ID must be a non-null 8-digit integer...</td>
+                <td style="font-size:13px;">john.doe@co.com</td>
+                <td style="font-size:13px;">Feb 14, 2025</td>
+                <td><span class="badge badge-pending">Pending</span></td>
+                <td>
+                  <div class="action-btns" style="gap:4px; margin:0;">
+                    <span class="btn-example btn-approve-ex" style="padding:4px 8px; font-size:12px;">✓ Approve</span>
+                    <span class="btn-example btn-reject-ex" style="padding:4px 8px; font-size:12px;">✕ Reject</span>
+                    <span class="btn-example btn-view-ex" style="padding:4px 8px; font-size:12px;">👁 View</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td style="font-weight:500;">Total Amount Calculation</td>
+                <td style="color:var(--text-muted); font-size:13px;">Policy_Manual_2024.pdf</td>
+                <td style="color:var(--text-muted); font-size:13px; max-width:200px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Total = Unit Price × Quantity − Discount...</td>
+                <td style="font-size:13px;">john.doe@co.com</td>
+                <td style="font-size:13px;">Feb 14, 2025</td>
+                <td><span class="badge badge-approved">Approved</span></td>
+                <td>
+                  <div class="action-btns" style="gap:4px; margin:0;">
+                    <span class="btn-example btn-view-ex" style="padding:4px 8px; font-size:12px;">👁 View</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td style="font-weight:500;">Status Code Mapping</td>
+                <td style="color:var(--text-muted); font-size:13px;">Compliance_Rules_v3.docx</td>
+                <td style="color:var(--text-muted); font-size:13px; max-width:200px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Map internal status codes to external labels...</td>
+                <td style="font-size:13px;">jane.smith@co.com</td>
+                <td style="font-size:13px;">Feb 18, 2025</td>
+                <td><span class="badge badge-rejected">Rejected</span></td>
+                <td>
+                  <div class="action-btns" style="gap:4px; margin:0;">
+                    <span class="btn-example btn-view-ex" style="padding:4px 8px; font-size:12px;">👁 View</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">Column Descriptions</div>
+          <div class="table-wrap">
+            <table class="field-table">
+              <thead>
+                <tr>
+                  <th>Column</th>
+                  <th>Sortable</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Sr. No</strong></td>
+                  <td>—</td>
+                  <td>Row number within the current page view.</td>
+                </tr>
+                <tr>
+                  <td><strong>Title</strong></td>
+                  <td>Yes ↕</td>
+                  <td>The name of the business rule as assigned by the AI pipeline.</td>
+                </tr>
+                <tr>
+                  <td><strong>Source Document</strong></td>
+                  <td>—</td>
+                  <td>The document from which this rule was extracted.</td>
+                </tr>
+                <tr>
+                  <td><strong>Description</strong></td>
+                  <td>—</td>
+                  <td>A truncated summary of what the rule does. Click "View" to see the full description.</td>
+                </tr>
+                <tr>
+                  <td><strong>Submitted By</strong></td>
+                  <td>—</td>
+                  <td>The user who uploaded the source document (rule creator).</td>
+                </tr>
+                <tr>
+                  <td><strong>Date</strong></td>
+                  <td>—</td>
+                  <td>The date and time the rule was extracted/created.</td>
+                </tr>
+                <tr>
+                  <td><strong>Status</strong></td>
+                  <td>Yes ↕</td>
+                  <td>The current business approval status of the rule (Pending, Approved, or Rejected).</td>
+                </tr>
+                <tr>
+                  <td><strong>Actions</strong></td>
+                  <td>—</td>
+                  <td>Approve / Reject buttons (only for Pending rules), and a View button (always available).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Guide -->
+      <div class="section" id="rule-status-guide">
+        <h2 class="section-title">Rule Status Guide</h2>
+        <p class="section-desc">
+          Each rule has a <strong>Business Status</strong> reflecting where it is in the approval process.
+        </p>
+
+        <div class="table-wrap">
+          <table class="field-table">
+            <thead>
+              <tr>
+                <th>Badge</th>
+                <th>Status</th>
+                <th>What It Means</th>
+                <th>Actions Available</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-pending">Pending</span></td>
+                <td>Pending</td>
+                <td>Rule has been extracted and is awaiting Business Admin review.</td>
+                <td>Approve, Reject, View</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-approved">Approved</span></td>
+                <td>Approved</td>
+                <td>The Business Admin has approved this rule. It proceeds to the next pipeline stage.</td>
+                <td>View only</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-rejected">Rejected</span></td>
+                <td>Rejected</td>
+                <td>The Business Admin has rejected this rule. It is not promoted further.</td>
+                <td>View only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-info">
+          <div class="callout-label">ℹ️ Multiple Status Dimensions</div>
+          Rules actually have three separate status dimensions tracked by the platform:
+          <ul class="content-list" style="margin-top:6px;">
+            <li><strong>Business Status</strong> — Your (Admin) approval decision (shown in this queue)</li>
+            <li><strong>Validation Status</strong> — A secondary validation stage (separate process)</li>
+            <li><strong>Deployment Status</strong> — Final deployment authorization (separate process)</li>
+          </ul>
+          In the current implementation, approving/rejecting from this queue updates
+          <strong>Business</strong>, <strong>Validation</strong>, and <strong>Deployment</strong> statuses together.
+        </div>
+      </div>
+
+      <!-- Approving a Rule -->
+      <div class="section" id="approving-rule">
+        <h2 class="section-title">Approving a Rule</h2>
+        <p class="section-desc">
+          Approving a rule confirms that the AI correctly extracted a valid business rule
+          and it should be promoted to the next stage of the pipeline.
+        </p>
+
+        <ul class="steps">
+          <li class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-title">Locate a Pending Rule</div>
+              <div class="step-desc">
+                Find a rule with a <span class="badge badge-pending">Pending</span> status.
+                Use search or the Status filter to find pending rules quickly.
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-title">(Optional) Review the Rule Details</div>
+              <div class="step-desc">
+                Click the <strong>View button</strong> (👁) to open the Rule Detail Modal and read the
+                full description, version history, and all status information before making your decision.
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="step-title">Click the Approve Button (✓)</div>
+              <div class="step-desc">
+                In the <strong>Actions</strong> column, click the green <strong>Approve button</strong>.
+                A confirmation dialog opens before the update is submitted.
+                <div style="margin-top:10px;">
+                  <span class="btn-example btn-approve-ex" style="pointer-events:none;">✓ Approve</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <div class="step-title">Status Updates Immediately</div>
+              <div class="step-desc">
+                The rule's status badge changes to <span class="badge badge-approved">Approved</span>
+                and the Approve / Reject buttons disappear from that row.
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Rejecting a Rule -->
+      <div class="section" id="rejecting-rule">
+        <h2 class="section-title">Rejecting a Rule</h2>
+        <p class="section-desc">
+          Rejecting a rule indicates that the AI's extraction was incorrect, incomplete,
+          or that the rule should not be included in the approval pipeline.
+        </p>
+
+        <ul class="steps">
+          <li class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-title">Locate a Pending Rule</div>
+              <div class="step-desc">Find the rule with a <span class="badge badge-pending">Pending</span> status that you want to reject.</div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-title">Click the Reject Button (✕)</div>
+              <div class="step-desc">
+                In the <strong>Actions</strong> column, click the red <strong>Reject button</strong>.
+                A confirmation dialog opens before the update is submitted.
+                <div style="margin-top:10px;">
+                  <span class="btn-example btn-reject-ex" style="pointer-events:none;">✕ Reject</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="step-title">Status Updates Immediately</div>
+              <div class="step-desc">
+                The rule's status badge changes to <span class="badge badge-rejected">Rejected</span>
+                and the action buttons are removed.
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="callout callout-warning">
+          <div class="callout-label">⚠️ Finality of Decisions</div>
+          Once a rule is approved or rejected, the action buttons are hidden and the status
+          cannot be changed back from this queue. This ensures an auditable approval history.
+          The status history is visible in the Rule Detail Modal.
+        </div>
+      </div>
+
+      <!-- Rule Detail Modal -->
+      <div class="section" id="viewing-rule-details">
+        <h2 class="section-title">Viewing Rule Details</h2>
+        <p class="section-desc">
+          Click the <strong>View button (👁)</strong> on any rule to open the <strong>Rule Detail Modal</strong>.
+          This shows the complete information for a rule, including its full description and audit history.
+        </p>
+
+        <div class="subsection">
+          <div class="subsection-title">Rule Detail Modal — Fields</div>
+          <div class="table-wrap">
+            <table class="field-table">
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Title</strong></td>
+                  <td>The full name of the business rule.</td>
+                </tr>
+                <tr>
+                  <td><strong>Business Status Badge</strong></td>
+                  <td>Your current approval decision: Pending, Approved, or Rejected.</td>
+                </tr>
+                <tr>
+                  <td><strong>Validation Status Badge</strong></td>
+                  <td>The status of the secondary validation review stage.</td>
+                </tr>
+                <tr>
+                  <td><strong>Deployment Status Badge</strong></td>
+                  <td>The status of the final deployment authorization stage.</td>
+                </tr>
+                <tr>
+                  <td><strong>Criticality</strong></td>
+                  <td>A tag indicating the rule's importance level (if set by the pipeline).</td>
+                </tr>
+                <tr>
+                  <td><strong>Description</strong></td>
+                  <td>The full, untruncated description of what the rule does.</td>
+                </tr>
+                <tr>
+                  <td><strong>Source Document</strong></td>
+                  <td>The document from which this rule was extracted, with the Document ID shown in a tooltip.</td>
+                </tr>
+                <tr>
+                  <td><strong>Created</strong></td>
+                  <td>The date and time the rule was first extracted.</td>
+                </tr>
+                <tr>
+                  <td><strong>Created By</strong></td>
+                  <td>The user whose document upload triggered the extraction. The raw user ID is shown in a tooltip.</td>
+                </tr>
+                <tr>
+                  <td><strong>Version Status</strong></td>
+                  <td>Indicates whether this is the <em>"Latest version"</em> (✅) or an <em>"Older version"</em> (⚠️) of the rule.</td>
+                </tr>
+                <tr>
+                  <td><strong>Status History</strong></td>
+                  <td>A chronological audit trail of all status changes. Shows the timestamp and who made each change for Business, Validation, and Deployment statuses.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout callout-tip">
+          <div class="callout-label">💡 Audit Trail</div>
+          The <strong>Status History</strong> section provides a complete record of when each status was
+          changed and by whom. This is useful for compliance and accountability tracking.
+          It only appears if at least one status has been updated.
+        </div>
+      </div>
+
+      <!-- Search and Filter -->
+      <div class="section" id="rule-search-filter">
+        <h2 class="section-title">Searching &amp; Filtering</h2>
+        <p class="section-desc">
+          The toolbar above the table provides powerful search and filter capabilities to help you
+          focus on the rules that need attention.
+        </p>
+
+        <div class="table-wrap">
+          <table class="field-table">
+            <thead>
+              <tr>
+                <th>Control</th>
+                <th>What It Does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Search Box</strong></td>
+                <td>
+                  Searches across four fields simultaneously:
+                  <strong>Title</strong>, <strong>Description</strong>, <strong>Source Document name</strong>,
+                  and <strong>Submitted By</strong>. Updates results in real time as you type.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Status Filter (dropdown)</strong></td>
+                <td>
+                  Filter rules by their Business Status. Options: <em>All</em>, <em>Pending</em>,
+                  <em>Approved</em>, <em>Rejected</em>.
+                  <strong>Tip:</strong> Select "Pending" to see only rules that need your attention.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Document Filter (dropdown)</strong></td>
+                <td>
+                  Filter rules by their source document. The dropdown is automatically populated
+                  with all documents that have extracted rules in the project.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Clear Filters</strong> button</td>
+                <td>Resets all active search and filter inputs. Only appears when at least one filter is active.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sorting and Pagination -->
+      <div class="section" id="rule-sorting-pagination">
+        <h2 class="section-title">Sorting &amp; Pagination</h2>
+
+        <div class="two-col">
+          <div>
+            <div class="subsection-title">Sorting</div>
+            <p style="font-size:14px; color:var(--text-muted); line-height:1.6;">
+              Click the <strong>Title</strong> or <strong>Status</strong> column headers to sort.
+              A chevron icon (↑/↓) indicates the current sort direction.
+              Click the same header again to toggle between ascending and descending order.
+            </p>
+          </div>
+          <div>
+            <div class="subsection-title">Pagination</div>
+            <p style="font-size:14px; color:var(--text-muted); line-height:1.6;">
+              Use the <strong>rows per page</strong> selector (5, 10, 20, or 50 rows) to control
+              how many rules appear at once. Use the <strong>Previous</strong> and
+              <strong>Next</strong> buttons at the bottom to navigate between pages.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <a href="document-workflow.html">← Document Workflow</a>
+      <div class="footer-nav">
+        <a href="user-management.html">Next: User &amp; Roles Management →</a>
+      </div>
+    </footer>
+
+  </main>
+</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
