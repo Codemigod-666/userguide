@@ -1,343 +1,57 @@
-﻿<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>User Guide — Design Validation Platform</title>
+  <title>e-DVT User Guide</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<div class="layout">
+  <header class="top">
+    <h1>e-DVT User Guide</h1>
+    <p>A simple guide for teams that need fast and reliable design-rule checks.</p>
+  </header>
 
-  <!-- ===== SIDEBAR ===== -->
-  <aside class="sidebar">
-    <div class="sidebar-header">
-      <div class="sidebar-logo">DVP</div>
-      <div>
-        <div class="sidebar-title">Design Validation</div>
-        <div class="sidebar-subtitle">User Guide</div>
-      </div>
-    </div>
-    <nav class="sidebar-nav">
-      <div class="sidebar-section">
-        <div class="sidebar-section-label">Overview</div>
-        <a href="index.html" class="active"><span class="nav-icon">🏠</span> Home</a>
-        <div class="sidebar-subnav">
-          <a href="#about-platform">About Platform</a>
-          <a href="#user-roles">User Roles</a>
-          <a href="#toc">Table of Contents</a>
-          <a href="#key-concepts">Key Concepts</a>
-        </div>
-        <a href="getting-started.html"><span class="nav-icon">🚀</span> Getting Started</a>
-      </div>
-      <div class="sidebar-section">
-        <div class="sidebar-section-label">Features</div>
-        <a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
-        <a href="documents.html"><span class="nav-icon">📁</span> Document Library</a>
-        <a href="document-workflow.html"><span class="nav-icon">🔄</span> Document Workflow</a>
-      </div>
-      <div class="sidebar-section">
-        <div class="sidebar-section-label">Admin Features</div>
-        <a href="rule-approval.html"><span class="nav-icon">✅</span> Rule Approval Queue <span class="nav-badge nav-badge-admin">Admin</span></a>
-        <a href="user-management.html"><span class="nav-icon">👥</span> User &amp; Roles <span class="nav-badge nav-badge-admin">Admin</span></a>
-      </div>
+  <main class="layout">
+    <nav class="nav">
+      <a class="active" href="index.html">Home</a>
+      <a href="getting-started.html">Getting Started</a>
+      <a href="standalone-mode.html">Standalone Mode</a>
+      <a href="ecad-mode.html">eCAD Mode</a>
+      <a href="results-and-export.html">Results and Export</a>
+      <a href="history-and-session.html">History and Session</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
     </nav>
-  </aside>
 
-  <!-- ===== MAIN ===== -->
-  <main class="main">
+    <section class="card">
+      <h2>Purpose of This Application</h2>
+      <p>This application helps teams validate design files against required rules before downstream work begins.</p>
+      <p>It reduces manual checking effort and gives a clear pass/fail view in one place.</p>
 
-    <!-- Hero -->
-    <div class="hero">
-      <div class="hero-tag">📖 User Guide · v1.0</div>
-      <h1 class="hero-title">Design Validation<br /><span>Platform</span></h1>
-      <p class="hero-desc">
-        A comprehensive guide covering all features of the Design Validation Platform —
-        from uploading knowledge documents to reviewing and approving AI-extracted business rules.
-      </p>
-    </div>
+      <h3>Who This Guide Is For</h3>
+      <ul>
+        <li>Project managers and quality teams</li>
+        <li>Design and engineering operations teams</li>
+        <li>Client users who need quick validation and reports</li>
+      </ul>
 
-    <div class="content">
+      <h3>Main Journey</h3>
+      <ul>
+        <li>Open app and sign in (if needed)</li>
+        <li>Select design file</li>
+        <li>Run validation</li>
+        <li>Review results</li>
+        <li>Export report for tracking and sharing</li>
+      </ul>
 
-      <!-- About the Platform -->
-      <div class="section" id="about-platform">
-        <h2 class="section-title">About the Platform</h2>
-        <p class="section-desc">
-          The Design Validation Platform is an AI-powered tool that streamlines the extraction, review, and approval
-          of business rules from your organization's knowledge documents. Instead of manually reading through
-          policy documents, procedure manuals, or specifications, the platform automates the extraction process
-          and presents rules in a structured, reviewable format.
-        </p>
-
-        <div class="workflow-viz">
-          <div class="wf-step">
-            <div class="wf-num">1</div>
-            <div class="wf-icon">📄</div>
-            <div class="wf-title">Upload Documents</div>
-            <div class="wf-desc">Upload PDFs or Word documents containing business rules and procedures</div>
-          </div>
-          <div class="wf-arrow">→</div>
-          <div class="wf-step">
-            <div class="wf-num">2</div>
-            <div class="wf-icon">🤖</div>
-            <div class="wf-title">AI Extracts Rules</div>
-            <div class="wf-desc">The AI pipeline automatically extracts structured business rules from your documents</div>
-          </div>
-          <div class="wf-arrow">→</div>
-          <div class="wf-step">
-            <div class="wf-num">3</div>
-            <div class="wf-icon">🔍</div>
-            <div class="wf-title">Review &amp; Edit</div>
-            <div class="wf-desc">Business Users review extracted data, rules, and processing recipes</div>
-          </div>
-          <div class="wf-arrow">→</div>
-          <div class="wf-step">
-            <div class="wf-num">4</div>
-            <div class="wf-icon">✅</div>
-            <div class="wf-title">Approve &amp; Deploy</div>
-            <div class="wf-desc">Business Admins approve or reject rules, managing the full approval lifecycle</div>
-          </div>
-        </div>
+      <div class="screenshot-slot has-image">
+        <img class="guide-shot guide-shot--wide" src="assets/overview-main-screen.png" alt="Application main screen overview" />
+        <div class="slot-note">Application main screen overview.</div>
       </div>
 
-      <!-- Who Should Read This -->
-      <div class="section" id="user-roles">
-        <h2 class="section-title">User Roles</h2>
-        <p class="section-desc">
-          The platform supports two active user roles. Your role is automatically assigned when you select a project.
-          Each role has access to a different set of features.
-        </p>
-
-        <div class="role-cards">
-          <!-- Business User -->
-          <div class="role-card">
-            <div class="role-card-header">
-              <div class="role-icon role-icon-user">👤</div>
-              <div>
-                <div class="role-name">Business User</div>
-                <div class="role-tagline">Upload documents &amp; review extracted content</div>
-              </div>
-            </div>
-            <ul class="role-feature-list">
-              <li><span class="check-icon">✓</span> View personalized dashboard with key metrics</li>
-              <li><span class="check-icon">✓</span> Upload knowledge source documents (PDF, DOC, DOCX)</li>
-              <li><span class="check-icon">✓</span> View the Document Library and document statuses</li>
-              <li><span class="check-icon">✓</span> Review AI-extracted data, rules, and recipes via the Document Workflow</li>
-              <li><span class="check-icon">✓</span> Download processed documents</li>
-            </ul>
-          </div>
-
-          <!-- Business Admin -->
-          <div class="role-card">
-            <div class="role-card-header">
-              <div class="role-icon role-icon-admin">🛡️</div>
-              <div>
-                <div class="role-name">Business Admin</div>
-                <div class="role-tagline">Manage users, approve rules &amp; oversee the project</div>
-              </div>
-            </div>
-            <ul class="role-feature-list">
-              <li><span class="check-icon">✓</span> View project-wide dashboard with analytics charts</li>
-              <li><span class="check-icon">✓</span> Add and remove users from the project</li>
-              <li><span class="check-icon">✓</span> Access to the Document Library</li>
-              <li><span class="check-icon">✓</span> Inspect documents via the Document Workflow</li>
-              <li><span class="check-icon">✓</span> Approve or reject AI-extracted business rules</li>
-              <li><span class="check-icon">✓</span> View detailed rule status history and audit trail</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Role access table -->
-        <div class="subsection">
-          <div class="subsection-title">Feature Access Summary</div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Feature</th>
-                  <th>Business User</th>
-                  <th>Business Admin</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Dashboard</td>
-                  <td><span class="badge badge-active">✓ User View</span></td>
-                  <td><span class="badge badge-active">✓ Admin View</span></td>
-                </tr>
-                <tr>
-                  <td>Document Library</td>
-                  <td><span class="badge badge-active">✓ Available</span></td>
-                  <td><span class="badge badge-active">✓ Full Access</span></td>
-                </tr>
-                <tr>
-                  <td>Upload Documents</td>
-                  <td><span class="badge badge-active">✓ Allowed</span></td>
-                  <td><span class="badge badge-active">✓ Allowed</span></td>
-                </tr>
-                <tr>
-                  <td>Document Workflow (3 Steps)</td>
-                  <td><span class="badge badge-active">✓ Full Access</span></td>
-                  <td><span class="badge badge-active">✓ Full Access</span></td>
-                </tr>
-                <tr>
-                  <td>Rule Approval Queue</td>
-                  <td><span class="badge badge-rejected">✗ Not Available</span></td>
-                  <td><span class="badge badge-active">✓ Full Access</span></td>
-                </tr>
-                <tr>
-                  <td>User &amp; Roles Management</td>
-                  <td><span class="badge badge-rejected">✗ Not Available</span></td>
-                  <td><span class="badge badge-active">✓ Full Access</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- Table of Contents -->
-      <div class="section" id="toc">
-        <h2 class="section-title">Table of Contents</h2>
-        <p class="section-desc">Select a topic to navigate directly to that section of the user guide.</p>
-
-        <div class="toc-grid">
-          <a href="getting-started.html" class="toc-card">
-            <span class="toc-icon">🚀</span>
-            <div class="toc-title">Getting Started</div>
-            <div class="toc-desc">
-              How to sign in with Microsoft, select a project, and navigate the platform for the first time.
-            </div>
-            <div class="toc-role">
-              <span class="role-pill role-pill-user">Business User</span>
-              <span class="role-pill role-pill-admin">Business Admin</span>
-            </div>
-          </a>
-
-          <a href="dashboard.html" class="toc-card">
-            <span class="toc-icon">📊</span>
-            <div class="toc-title">Dashboard</div>
-            <div class="toc-desc">
-              Your role-specific dashboard — key project statistics and quick action shortcuts.
-            </div>
-            <div class="toc-role">
-              <span class="role-pill role-pill-user">Business User</span>
-              <span class="role-pill role-pill-admin">Business Admin</span>
-            </div>
-          </a>
-
-          <a href="documents.html" class="toc-card">
-            <span class="toc-icon">📁</span>
-            <div class="toc-title">Document Library</div>
-            <div class="toc-desc">
-              Browse, upload, search, and manage knowledge source documents. Track extraction status.
-            </div>
-            <div class="toc-role">
-              <span class="role-pill role-pill-user">Business User</span>
-              <span class="role-pill role-pill-admin">Business Admin</span>
-            </div>
-          </a>
-
-          <a href="document-workflow.html" class="toc-card">
-            <span class="toc-icon">🔄</span>
-            <div class="toc-title">Document Workflow</div>
-            <div class="toc-desc">
-              A guided view for each document: Extracted Data, Rule Editor, and Recipe Editor.
-            </div>
-            <div class="toc-role">
-              <span class="role-pill role-pill-user">Business User</span>
-              <span class="role-pill role-pill-admin">Business Admin</span>
-            </div>
-          </a>
-
-          <a href="rule-approval.html" class="toc-card">
-            <span class="toc-icon">✅</span>
-            <div class="toc-title">Rule Approval Queue</div>
-            <div class="toc-desc">
-              Review, approve, or reject AI-extracted business rules across all project documents.
-            </div>
-            <div class="toc-role">
-              <span class="role-pill role-pill-admin">Business Admin Only</span>
-            </div>
-          </a>
-
-          <a href="user-management.html" class="toc-card">
-            <span class="toc-icon">👥</span>
-            <div class="toc-title">User &amp; Roles Management</div>
-            <div class="toc-desc">
-              Manage project members — add users by email, assign roles, and revoke access.
-            </div>
-            <div class="toc-role">
-              <span class="role-pill role-pill-admin">Business Admin Only</span>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <!-- Key Concepts -->
-      <div class="section" id="key-concepts">
-        <h2 class="section-title">Key Concepts</h2>
-
-        <div class="two-col">
-          <div>
-            <div class="subsection-title">Projects</div>
-            <p style="font-size:14px; color: var(--text-muted); line-height:1.6;">
-              All activity in the platform is scoped to a <strong style="color:var(--text)">Project</strong>.
-              When you log in, you will be asked to select a project before accessing any features.
-              Your role (Business User or Business Admin) may differ per project.
-            </p>
-          </div>
-          <div>
-            <div class="subsection-title">Business Rules</div>
-            <p style="font-size:14px; color: var(--text-muted); line-height:1.6;">
-              <strong style="color:var(--text)">Business Rules</strong> are structured logic statements extracted by the AI
-              from your uploaded documents. They come in three types:
-              <span class="badge badge-validation" style="margin: 0 2px;">Validation</span>
-              <span class="badge badge-calculation" style="margin: 0 2px;">Calculation</span>
-              <span class="badge badge-mapping" style="margin: 0 2px;">Mapping</span>
-            </p>
-          </div>
-          <div>
-            <div class="subsection-title">Approval Lifecycle</div>
-            <p style="font-size:14px; color: var(--text-muted); line-height:1.6;">
-              Every extracted rule goes through a status lifecycle:
-              <span class="badge badge-pending" style="margin: 0 2px;">Pending</span> →
-              <span class="badge badge-approved" style="margin: 0 2px;">Approved</span> or
-              <span class="badge badge-rejected" style="margin: 0 2px;">Rejected</span>.
-              Business Admins manage this lifecycle in the Rule Approval Queue.
-            </p>
-          </div>
-          <div>
-            <div class="subsection-title">Recipes</div>
-            <p style="font-size:14px; color: var(--text-muted); line-height:1.6;">
-              <strong style="color:var(--text)">Recipes</strong> are multi-step automation workflows
-              associated with a document. They define input/output parameters and execution logic.
-              When the Recipe Editor step is enabled for a project, recipes can be created and edited in the Document Workflow.
-            </p>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- /content -->
-
-    <!-- Footer -->
-    <footer class="page-footer">
-      <span>Design Validation Platform — User Guide</span>
-      <div class="footer-nav">
-        <a href="getting-started.html">Next: Getting Started →</a>
-      </div>
-    </footer>
-
+      <p class="note">Use the menu on the left to follow the guide step by step.</p>
+    </section>
   </main>
-</div>
 </body>
 </html>
-
-
-
-
-
-
-
-
 
